@@ -84,6 +84,76 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .tr-tile:active{transform:translateY(3px)}
 @keyframes mpPop2{to{transform:scale(1)}}
 #mapRoads>.road-card{position:relative;top:calc(70px + env(safe-area-inset-top));margin:0 14px}
+
+#garageScreen{padding:0!important;overflow:hidden!important;display:none;flex-direction:column;background:#071526!important}
+#garageScreen[style*="block"]{display:flex!important}
+.gx-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;direction:rtl;background:#071526;z-index:3}
+.gx-top h1{margin:0;font:900 26px Tahoma,Arial,sans-serif;color:#fff;text-shadow:0 3px 0 #e8562f,0 5px 10px #000}
+.gx-stage{position:relative;flex:0 0 40%;min-height:250px;overflow:hidden;background:url('assets/ui/garage.png') center 30%/cover no-repeat}
+.gx-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#0000 0,#0000 30%,#071526cc 85%),linear-gradient(#07152655,#0000 30%,#0000 70%,#071526)}
+.gx-spot{position:absolute;left:50%;top:-10%;width:70%;height:90%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,#fff6c855,#0000 70%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:.8;pointer-events:none}
+.gx-ring,.gx-ring2{position:absolute;left:50%;bottom:9%;width:58%;max-width:250px;aspect-ratio:3/1;transform:translateX(-50%);border-radius:50%;pointer-events:none}
+.gx-ring{background:radial-gradient(ellipse,#5bd5ff66,#5bd5ff11 60%,#0000 72%);box-shadow:0 0 30px #5bd5ff66}
+.gx-ring2{border:3px dashed #9fe6ff;opacity:.7;animation:gxSpin 6s linear infinite}
+@keyframes gxSpin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+.gx-car{position:absolute;left:50%;bottom:14%;height:62%;max-height:220px;transform:translateX(-50%);filter:drop-shadow(0 14px 8px #000c);animation:gxFloat 2.4s ease-in-out infinite;transition:filter .3s}
+@keyframes gxFloat{0%,100%{margin-bottom:0}50%{margin-bottom:8px}}
+.gx-car.bounce{animation:gxBounce .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes gxBounce{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) scale(1.18) rotate(-4deg)}100%{transform:translateX(-50%) scale(1)}}
+.gx-stats{position:absolute;left:10px;top:12px;z-index:2;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:14px;background:#071526c4;border:1px solid #ffffff2a;direction:rtl}
+.gx-stat{display:flex;align-items:center;gap:6px;font:800 11px Tahoma,Arial,sans-serif;color:#cfe3f5}
+.gx-stat span{width:42px;text-align:right}
+.gx-pips{display:flex;gap:2px;direction:ltr}
+.gx-pips i{width:9px;height:9px;border-radius:2px;background:#ffffff22}
+.gx-pips i.on{background:var(--c);box-shadow:0 0 6px var(--c)}
+.gx-mech{position:absolute;right:2%;bottom:4%;height:58%;max-height:190px;z-index:2;filter:drop-shadow(0 8px 6px #000a)}
+.gx-speech{position:absolute;right:4%;top:12px;z-index:3;max-width:52%;padding:7px 11px;border-radius:14px 14px 4px 14px;background:#fff;color:#17304a;font:800 12px Tahoma,Arial,sans-serif;box-shadow:0 4px 0 #0005;animation:gxPop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gxPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.gx-tabs{flex:0 0 auto;display:flex;gap:6px;padding:8px 10px;background:#071526;direction:rtl}
+.gx-tabs button{position:relative;flex:1;padding:10px 4px;border:0;border-radius:14px;background:#10283f;color:#9fb6cc;font:900 14px Tahoma,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.gx-tabs button.on{background:linear-gradient(#ffd166,#f5a623);color:#3a2405;box-shadow:0 4px 0 #a26a10}
+.gx-dot{position:absolute;top:6px;left:10px;width:9px;height:9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px #071526;display:none}
+.gx-dot.on{display:block;animation:gxBlink 1s infinite}
+@keyframes gxBlink{50%{transform:scale(1.4)}}
+.gx-panel{flex:1;overflow:auto;padding:4px 10px calc(14px + env(safe-area-inset-bottom));background:#071526}
+.gx-pane{display:none}.gx-pane.on{display:block;animation:gxPop .25s ease-out}
+.gx-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:rtl}
+.gx-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:11px 10px 10px;border-radius:18px;background:linear-gradient(160deg,#173a5a,#0d2238);border:2px solid #ffffff1f;box-shadow:0 5px 0 #0007;text-align:right}
+.gx-card.max{background:linear-gradient(160deg,#5a4a17,#2e2408);border-color:#ffd16688}
+.gx-card.flash{animation:gxFlash .6s}
+@keyframes gxFlash{0%{box-shadow:0 0 0 0 #ffe66d}40%{box-shadow:0 0 0 8px #ffe66d88;transform:scale(1.04)}100%{box-shadow:0 5px 0 #0007}}
+.gx-card .ic{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--c);box-shadow:inset 0 -4px 0 #0003;font-size:24px}
+.gx-card .ic img{width:34px;height:34px}
+.gx-card h4{margin:0;font:900 15px Tahoma,Arial,sans-serif;color:#fff}
+.gx-card .lv{display:flex;gap:3px;direction:rtl}
+.gx-card .lv i{flex:1;height:7px;border-radius:4px;background:#ffffff1c}
+.gx-card .lv i.on{background:var(--c)}
+.gx-card .fx{font:800 12px Tahoma,Arial,sans-serif;color:#cfe3f5;min-height:30px;line-height:15px}
+.gx-card .fx b{color:#7dffb0}
+.gx-buy{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border:0;border-radius:12px;background:linear-gradient(#7dffb0,#2fbf71);color:#063019;font:900 15px Tahoma,Arial,sans-serif;box-shadow:0 4px 0 #1b7a47;cursor:pointer}
+.gx-buy img{width:17px;height:17px}
+.gx-buy:active{transform:translateY(3px);box-shadow:0 1px 0 #1b7a47}
+.gx-buy.short{background:#33485d;color:#9fb0c0;box-shadow:0 4px 0 #1d2b38}
+.gx-buy.max{background:linear-gradient(#ffe66d,#f5a623);color:#3a2405;box-shadow:0 4px 0 #a26a10;cursor:default}
+.gx-float{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:900 18px Tahoma,Arial,sans-serif;color:#ffe66d;text-shadow:0 2px 0 #000;pointer-events:none;animation:gxUp .9s ease-out forwards}
+@keyframes gxUp{to{top:-25%;opacity:0}}
+.gx-paints{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;direction:rtl;margin-top:4px}
+.gx-paint{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:16px;border:3px solid transparent;background:#10283f;cursor:pointer}
+.gx-paint.sel{border-color:#ffe66d;background:#1d4466}
+.gx-paint.cur:after{content:"✓";position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;background:#2fbf71;color:#fff;font:900 13px/22px Tahoma;box-shadow:0 2px 0 #0006}
+.gx-paint img{height:58px}
+.gx-paint small{font:800 11px Tahoma,Arial,sans-serif;color:#cfe3f5}
+.gx-paint small.price{color:#ffe66d}
+.gx-action{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:16px;font:900 17px Tahoma,Arial,sans-serif;cursor:pointer;background:linear-gradient(#7dffb0,#2fbf71);color:#063019;box-shadow:0 5px 0 #1b7a47}
+.gx-action.short{background:#33485d;color:#9fb0c0;box-shadow:0 5px 0 #1d2b38}
+.gx-action.done{background:#1d4466;color:#cfe3f5;box-shadow:none}
+.gx-giftbtn{display:block;margin:6px auto 0;border:0;background:none;cursor:pointer}
+.gx-gift{display:inline-block;font-size:110px;filter:drop-shadow(0 10px 10px #000a);animation:gxWobble 1.4s ease-in-out infinite}
+@keyframes gxWobble{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-10deg) scale(1.05)}80%{transform:rotate(10deg) scale(1.05)}90%{transform:rotate(-6deg)}}
+.gx-gift.opened{animation:none;filter:grayscale(1) brightness(.7);transform:scale(.85)}
+.gx-giftbtn:disabled{cursor:default}
+.gx-gifttext{text-align:center;font:900 16px Tahoma,Arial,sans-serif;color:#fff;margin-top:6px}
+.gx-gifttext small{display:block;margin-top:6px;font:800 13px Tahoma,Arial,sans-serif;color:#9fb6cc}
 </style>
 </head>
 <body>
@@ -94,7 +164,22 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div class="mp-actions"><button class="mp-icon" id="mapGarageBtn" aria-label="الجراج">🔧</button><button class="mp-icon" id="settingsBtn" aria-label="الإعدادات">⚙️</button><button class="mp-icon" id="mapBack" aria-label="رجوع">⌂</button></div>
 </div>
 <div id="mapRoads"></div>
-</div><div id="garageScreen"><div class="garage-top"><h1 class="garage-title">الجراج</h1><div class="wallet" id="garageWallet">0 عملة</div></div><div class="garage-stage"><img class="garage-car" id="garageCar" src="assets/cars/player_red.png" alt="سيارة اللاعب"><img class="mechanic" id="mechanicImg" src="assets/mechanic/shaqawa_wave.png" alt="المعلم شقاوة"><div class="speech" id="mechanicSpeech">أهلًا يا بطل! العربية محتاجة شوية تظبيط.</div></div><section class="garage-section"><h3>الترقيات</h3><div id="upgradeList"></div></section><section class="garage-section"><h3>ورشة الدهان</h3><div class="paint-grid" id="paintGrid"></div></section><section class="garage-section"><div class="gift-box"><div><h3>هدية اليوم</h3><small id="giftText">هدية يومية من 10 إلى 30 عملة</small></div><button class="gift-btn" id="giftBtn">🎁 افتح</button><span class="gift-icon" id="giftIcon">🎁</span></div></section><div class="garage-actions"><button class="garage-back" id="garageBack">رجوع للخريطة</button></div></div><div id="settingsModal"><div class="settings-card"><h2>الإعدادات</h2><label class="setting-row">الموسيقى <input type="checkbox" id="musicToggle"></label><label class="setting-row">المؤثرات <input type="checkbox" id="sfxToggle"></label><label class="setting-row">سرعة هادئة 🐢 (للمبتدئين) <input type="checkbox" id="calmToggle"></label><label class="setting-row">فتح كل الجداول (للمدرسين وأولياء الأمور) <input type="checkbox" id="multUnlockToggle"></label><button class="settings-close" id="settingsClose">إغلاق</button></div></div><canvas id="game" aria-label="لعبة سباق الأرقام"></canvas>
+</div><div id="garageScreen">
+<div class="gx-top"><button class="mp-icon" id="garageBack" aria-label="رجوع للخريطة">⌂</button><h1>الجراج</h1><div class="mp-pill" id="garageWallet">0</div></div>
+<div class="gx-stage">
+  <div class="gx-spot"></div><div class="gx-ring"></div><div class="gx-ring2"></div>
+  <img class="gx-car" id="garageCar" src="assets/cars/player_red.png" alt="سيارة اللاعب">
+  <div class="gx-stats" id="gxStats"></div>
+  <img class="gx-mech" id="mechanicImg" src="assets/mechanic/shaqawa_wave.png" alt="المعلم شقاوة">
+  <div class="gx-speech" id="mechanicSpeech">أهلًا يا بطل!</div>
+</div>
+<div class="gx-tabs"><button data-gtab="upgrades" class="on">⚙️ الترقيات</button><button data-gtab="paint">🎨 الدهان</button><button data-gtab="gift">🎁 الهدية<i class="gx-dot" id="gxGiftDot"></i></button></div>
+<div class="gx-panel">
+  <div class="gx-pane on" data-gpane="upgrades"><div class="gx-cards" id="upgradeList"></div></div>
+  <div class="gx-pane" data-gpane="paint"><div class="gx-paints" id="paintGrid"></div><button class="gx-action" id="gxPaintAction"></button></div>
+  <div class="gx-pane" data-gpane="gift"><button class="gx-giftbtn" id="giftBtn"><span class="gx-gift" id="giftIcon">🎁</span></button><div class="gx-gifttext" id="giftText"></div></div>
+</div>
+</div><div id="settingsModal"><div class="settings-card"><h2>الإعدادات</h2><label class="setting-row">الموسيقى <input type="checkbox" id="musicToggle"></label><label class="setting-row">المؤثرات <input type="checkbox" id="sfxToggle"></label><label class="setting-row">سرعة هادئة 🐢 (للمبتدئين) <input type="checkbox" id="calmToggle"></label><label class="setting-row">فتح كل الجداول (للمدرسين وأولياء الأمور) <input type="checkbox" id="multUnlockToggle"></label><button class="settings-close" id="settingsClose">إغلاق</button></div></div><canvas id="game" aria-label="لعبة سباق الأرقام"></canvas>
 <div id="hud"><div class="stats"><div class="pill">العملات <b id="coins">0</b> <img src="assets/pickups/coin.png" alt="" style="width:16px;height:16px;vertical-align:-3px"></div><div class="pill combo" id="combo">سلسلة <b>0</b></div><div class="pill">الصحيح <b id="score">0</b> ★</div></div><div id="question">...</div><div id="fuelWrap"><div class="fuel-fill" id="fuelFill"></div><span class="fuel-label">بنزين</span></div></div>
 <button id="pauseBtn" aria-label="إيقاف اللعبة">⏸</button><button id="soundBtn" aria-label="تشغيل أو كتم الصوت">🔊</button><div id="countdownOverlay"><div id="countdownText">3</div></div><div id="pauseOverlay"><button class="resume-btn" id="resumeBtn">كمّل ▶</button></div>
 <div id="routeBadge"></div><div id="rank">الأول من 4</div><div id="message"></div><div id="hint">اختر الحارة ثم اضغط 🔥 لإطلاق النار</div>
@@ -205,11 +290,35 @@ function toggleSound(){const muted=SFX.sfxOn()||SFX.musicOn();try{localStorage.s
 function refreshSoundSettings(){musicToggle.checked=SFX.musicOn();sfxToggle.checked=SFX.sfxOn();multUnlockToggle.checked=localStorage.getItem('numberRace_multUnlockAll')==='1';soundBtn.textContent=SFX.sfxOn()?'🔊':'🔇'}
 function toggleMultUnlock(){try{localStorage.setItem('numberRace_multUnlockAll',multUnlockToggle.checked?'1':'0')}catch(e){}refreshMultUnlocks();showMap()}
 function activePlayerImage(){return images['player_'+paintColor]||images.player}
-function updateWalletDisplays(){garageWallet.textContent=`${wallet} عملة`;mapWallet.innerHTML=`<img src="assets/pickups/coin.png" alt="">${wallet}`}
-function setMechanic(state,text){mechanicImg.src=`assets/mechanic/shaqawa_${state}.png`;mechanicSpeech.textContent=text}
-function renderGarage(){updateWalletDisplays();garageCar.src=GARAGE_CAR_PATH+paintColor+'.png';const allMax=Object.keys(UPGRADE_DEFS).every(k=>upgradeLevel(k)>=5);if(allMax)setMechanic('thumbs_up','عربيتك أقوى عربية في البلد!');upgradeList.innerHTML=Object.entries(UPGRADE_DEFS).map(([key,def])=>{const level=upgradeLevel(key),done=level>=5,next=def.values[level+1],price=def.prices[level];const value=done?'مكتملة':key==='cannon'?`المستوى الجاي: ${next} ${next===1?'طلقة':'طلقات'} للعدو • الطلقة أسرع ${(level+1)*10}%`:`${def.values[level]} ← ${next} ${def.unit}`;return `<div class="upgrade-row"><div class="upgrade-info"><b>${def.name} — ${level}/5</b><small>${value}</small><div class="upgrade-bar"><i style="width:${level*20}%"></i></div></div><button class="buy-btn" data-upgrade="${key}" ${done?'disabled':''} data-short="${!done&&wallet<price?'1':''}">${done?'تم':`${price} عملة`}</button></div>`}).join('');upgradeList.querySelectorAll('.buy-btn').forEach(btn=>btn.addEventListener('click',()=>buyUpgrade(btn.dataset.upgrade)));paintGrid.innerHTML=Object.entries(PLAYER_COLORS).map(([key,name],i)=>{const price=i===0?0:60,owned=i===0||paintOwned(key);return `<button class="paint-btn ${paintColor===key?'selected':''}" data-paint="${key}"><img src="${GARAGE_CAR_PATH}${key}.png" alt="${name}"><small>${paintColor===key?'مختار':owned?'متاح':price+' عملة'}</small></button>`}).join('');paintGrid.querySelectorAll('.paint-btn').forEach(btn=>btn.addEventListener('click',()=>selectPaint(btn.dataset.paint)));const today=dateKey(),opened=localStorage.getItem('numberRace_giftDate')===today;giftBtn.disabled=opened;giftIcon.classList.toggle('opened',opened);giftText.textContent=opened?'تعالى بكرة':'هدية يومية من 10 إلى 30 عملة'}
+function updateWalletDisplays(){garageWallet.innerHTML=`<img src="assets/pickups/coin.png" alt="">${wallet}`;mapWallet.innerHTML=`<img src="assets/pickups/coin.png" alt="">${wallet}`}
+function setMechanic(state,text){mechanicImg.src=`assets/mechanic/shaqawa_${state}.png`;mechanicSpeech.textContent=text;mechanicSpeech.style.animation='none';void mechanicSpeech.offsetWidth;mechanicSpeech.style.animation=''}
+const GX_META={cannon:{ic:'💥',c:'#ff7a59'},shield:{img:'assets/pickups/shield.png',c:'#ffd166'},fuel:{img:'assets/pickups/fuel.png',c:'#ff5d72'},nitro:{img:'assets/pickups/nitro.png',c:'#5bd5ff'}};
+let gxTab='upgrades',gxPreview=null,gxTimer=null;
+function gxEffect(key,level){const d=UPGRADE_DEFS[key],cur=d.values[level],nx=d.values[level+1];if(level>=5)return 'وصلت لأقصى مستوى';if(key==='cannon')return nx<cur?`طلقات العدو: ${cur} ← <b>${nx}</b>`:`الطلقة أسرع <b>+10%</b>`;if(key==='shield')return `خسارة البنزين: ${cur}% ← <b>${nx}%</b>`;if(key==='fuel')return `البنزين: ${cur} ← <b>${nx}</b> ثانية`;return `النيترو: ${cur} ← <b>${nx}</b> ثانية`}
+function gxShowTab(t){gxTab=t;document.querySelectorAll('[data-gtab]').forEach(b=>b.classList.toggle('on',b.dataset.gtab===t));document.querySelectorAll('[data-gpane]').forEach(p=>p.classList.toggle('on',p.dataset.gpane===t));if(t!=='paint'&&gxPreview){gxPreview=null;garageCar.src=GARAGE_CAR_PATH+paintColor+'.png'}renderGarage()}
+function gxGiftCountdown(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const d=Math.max(0,m-n),h=Math.floor(d/36e5),mi=Math.floor(d%36e5/6e4),se=Math.floor(d%6e4/1e3);return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}:${String(se).padStart(2,'0')}`}
+function renderGarage(){updateWalletDisplays();
+  const names={cannon:'المدفع',shield:'الدرع',fuel:'البنزين',nitro:'النيترو'};
+  document.getElementById('gxStats').innerHTML=Object.keys(UPGRADE_DEFS).map(k=>`<div class="gx-stat"><span>${names[k]}</span><div class="gx-pips" style="--c:${GX_META[k].c}">${[1,2,3,4,5].map(i=>`<i class="${i<=upgradeLevel(k)?'on':''}"></i>`).join('')}</div></div>`).join('');
+  garageCar.src=GARAGE_CAR_PATH+(gxPreview||paintColor)+'.png';
+  const allMax=Object.keys(UPGRADE_DEFS).every(k=>upgradeLevel(k)>=5);if(allMax)setMechanic('thumbs_up','عربيتك أقوى عربية في البلد!');
+  upgradeList.innerHTML=Object.entries(UPGRADE_DEFS).map(([key,def])=>{const level=upgradeLevel(key),done=level>=5,price=def.prices[level],meta=GX_META[key],short=!done&&wallet<price;return `<div class="gx-card ${done?'max':''}" data-card="${key}" style="--c:${meta.c}"><div class="ic">${meta.img?`<img src="${meta.img}" alt="">`:meta.ic}</div><h4>${def.name}</h4><div class="lv">${[1,2,3,4,5].map(i=>`<i class="${i<=level?'on':''}"></i>`).join('')}</div><div class="fx">${gxEffect(key,level)}</div><button class="gx-buy ${done?'max':short?'short':''}" data-upgrade="${key}">${done?'MAX ✓':`<img src="assets/pickups/coin.png" alt="">${price}`}</button></div>`}).join('');
+  upgradeList.querySelectorAll('.gx-buy:not(.max)').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.upgrade,before=upgradeLevel(key);buyUpgrade(key);if(upgradeLevel(key)>before){const card=upgradeList.querySelector(`[data-card="${key}"]`);if(card){card.classList.add('flash');const f=document.createElement('div');f.className='gx-float';f.textContent=`⬆ مستوى ${upgradeLevel(key)}`;card.appendChild(f)}garageCar.classList.remove('bounce');void garageCar.offsetWidth;garageCar.classList.add('bounce')}}));
+  const sel=gxPreview||paintColor;
+  paintGrid.innerHTML=Object.entries(PLAYER_COLORS).map(([key,name],i)=>{const owned=paintOwned(key);return `<button class="gx-paint ${sel===key?'sel':''} ${paintColor===key?'cur':''}" data-paint="${key}"><img src="${GARAGE_CAR_PATH}${key}.png" alt="${name}"><small class="${owned?'':'price'}">${owned?name:'60 عملة'}</small></button>`}).join('');
+  paintGrid.querySelectorAll('.gx-paint').forEach(btn=>btn.addEventListener('click',()=>{gxPreview=btn.dataset.paint;renderGarage()}));
+  const act=document.getElementById('gxPaintAction'),owned=paintOwned(sel);
+  act.className='gx-action '+(sel===paintColor?'done':(!owned&&wallet<60?'short':''));
+  act.innerHTML=sel===paintColor?'✓ ده لون عربيتك':owned?`اختار ${PLAYER_COLORS[sel]}`:`اشتري ${PLAYER_COLORS[sel]} بـ 60 <img src="assets/pickups/coin.png" style="width:18px;vertical-align:-3px" alt="">`;
+  act.onclick=()=>{if(sel===paintColor)return;const had=paintOwned(sel);selectPaint(sel);if(paintColor===sel){gxPreview=null;if(!had){SFX.play('buy');setMechanic('thumbs_up','لون جامد! العربية بقت تحفة.')}garageCar.classList.remove('bounce');void garageCar.offsetWidth;garageCar.classList.add('bounce');renderGarage()}};
+  let opened=false;try{opened=localStorage.getItem('numberRace_giftDate')===dateKey()}catch(e){}
+  giftBtn.disabled=opened;giftIcon.classList.toggle('opened',opened);document.getElementById('gxGiftDot').classList.toggle('on',!opened);
+  giftText.innerHTML=opened?`اتفتحت النهارده 🎉<small>الهدية الجاية بعد ${gxGiftCountdown()}</small>`:`اضغط على الصندوق!<small>هدية يومية من 10 لـ 30 عملة</small>`;
+  clearInterval(gxTimer);if(opened&&gxTab==='gift')gxTimer=setInterval(()=>{if(garageScreen.style.display!=='block'||gxTab!=='gift'){clearInterval(gxTimer);return}const sm=giftText.querySelector('small');if(sm)sm.textContent=`الهدية الجاية بعد ${gxGiftCountdown()}`},1000);
+}
+
 function paintOwned(key){try{return key==='red'||localStorage.getItem('numberRace_paint_'+key)==='1'}catch(e){return key==='red'}}
-function showGarage(message='entry'){mapScreen.style.display='none';SFX.setMusic('menu');result.style.display='none';garageScreen.style.display='block';if(message==='entry')setMechanic('wave','أهلًا يا بطل! العربية محتاجة شوية تظبيط.');renderGarage()}
+function showGarage(message='entry'){gxPreview=null;mapScreen.style.display='none';SFX.setMusic('menu');result.style.display='none';garageScreen.style.display='block';if(message==='entry')setMechanic('wave','أهلًا يا بطل! العربية محتاجة شوية تظبيط.');renderGarage()}
 function closeGarage(){garageScreen.style.display='none';showMap()}
 function buyUpgrade(key){const level=upgradeLevel(key),price=UPGRADE_DEFS[key].prices[level];if(level>=5)return;if(wallet<price){setMechanic('point','اجمع عملات أكتر من السباق وتعالى.');return}wallet-=price;upgrades[key]++;saveWallet();saveUpgrades();SFX.play('buy');setMechanic('thumbs_up','كده العربية بقت صاروخ!');renderGarage()}
 function selectPaint(key){if(!paintOwned(key)){if(wallet<60){setMechanic('point','اجمع عملات أكتر من السباق وتعالى.');return}wallet-=60;saveWallet();try{localStorage.setItem('numberRace_paint_'+key,'1')}catch(e){}}paintColor=key;savePaint();renderGarage()}
@@ -342,7 +451,7 @@ function draw(){ctx.save();if(shake>0)ctx.translate(Math.sin(elapsed*70)*3,Math.
 function loop(t){requestAnimationFrame(loop);try{const dt=Math.min(.033,(t-last)/1000||0);last=t;updateIntro(dt);const introDt=introScreen.classList.contains('active')?0:dt;SFX.update();update(introDt);draw();}catch(err){if(!loop.warned){loop.warned=true;console.error(err)}}}
 function handlePointerStart(e){dragStart={x:e.clientX,y:e.clientY}}function handlePointerEnd(e){if(!dragStart)return;const dx=e.clientX-dragStart.x;if(Math.abs(dx)>22)moveLane(dx>0?1:-1);else{const r=canvas.getBoundingClientRect();const x=e.clientX-r.left;moveLane(x>W/2?1:-1)}dragStart=null}
 function setPaused(value,showResume=true){if(finished)return;paused=value;if(value)SFX.pause();else SFX.resume();document.getElementById('pauseOverlay').style.display=paused&&showResume?'flex':'none';document.getElementById('pauseBtn').textContent=paused?'▶':'⏸'}
-canvas.addEventListener('pointerdown',handlePointerStart,{passive:true});canvas.addEventListener('pointerup',handlePointerEnd,{passive:true});document.getElementById('left').addEventListener('pointerdown',()=>moveLane(-1));document.getElementById('right').addEventListener('pointerdown',()=>moveLane(1));document.getElementById('fire').addEventListener('pointerdown',e=>{e.preventDefault();fireBullet()});document.getElementById('pauseBtn').addEventListener('click',()=>setPaused(!paused));document.getElementById('resumeBtn').addEventListener('click',()=>setPaused(false));document.addEventListener('visibilitychange',()=>{if(document.hidden){SFX.pause();setPaused(true,false)}else if(!finished){paused=true;document.getElementById('pauseOverlay').style.display='flex';document.getElementById('pauseBtn').textContent='▶'}});window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')moveLane(-1);if(e.key==='ArrowRight')moveLane(1);if((e.key===' '||e.key==='ArrowUp')&&!e.repeat){e.preventDefault();fireBullet()}});document.getElementById('newRace').addEventListener('click',()=>{document.getElementById('result').style.display='none';const passed=finishReason==='bossWin'||(finishReason==='finish'&&Number(result.dataset.stars)>0);if(multMode){if(multFree||!passed)startMultRace(multStation,multFree);else nextLevelOrMap()}else if(passed)nextLevelOrMap();else startSelectedRace()});document.getElementById('mapBtn').addEventListener('click',showMap);document.getElementById('resultGarageBtn').addEventListener('click',()=>showGarage('entry'));document.getElementById('mapGarageBtn').addEventListener('click',()=>showGarage('entry'));document.getElementById('garageBack').addEventListener('click',closeGarage);giftBtn.addEventListener('click',claimDailyGift);document.getElementById('mapBack').addEventListener('click',()=>{mapScreen.style.display='none';document.getElementById('startScreen').style.display='flex'});document.getElementById('startBtn').addEventListener('click',showMap);
+canvas.addEventListener('pointerdown',handlePointerStart,{passive:true});canvas.addEventListener('pointerup',handlePointerEnd,{passive:true});document.getElementById('left').addEventListener('pointerdown',()=>moveLane(-1));document.getElementById('right').addEventListener('pointerdown',()=>moveLane(1));document.getElementById('fire').addEventListener('pointerdown',e=>{e.preventDefault();fireBullet()});document.getElementById('pauseBtn').addEventListener('click',()=>setPaused(!paused));document.getElementById('resumeBtn').addEventListener('click',()=>setPaused(false));document.addEventListener('visibilitychange',()=>{if(document.hidden){SFX.pause();setPaused(true,false)}else if(!finished){paused=true;document.getElementById('pauseOverlay').style.display='flex';document.getElementById('pauseBtn').textContent='▶'}});window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')moveLane(-1);if(e.key==='ArrowRight')moveLane(1);if((e.key===' '||e.key==='ArrowUp')&&!e.repeat){e.preventDefault();fireBullet()}});document.getElementById('newRace').addEventListener('click',()=>{document.getElementById('result').style.display='none';const passed=finishReason==='bossWin'||(finishReason==='finish'&&Number(result.dataset.stars)>0);if(multMode){if(multFree||!passed)startMultRace(multStation,multFree);else nextLevelOrMap()}else if(passed)nextLevelOrMap();else startSelectedRace()});document.getElementById('mapBtn').addEventListener('click',showMap);document.getElementById('resultGarageBtn').addEventListener('click',()=>showGarage('entry'));document.getElementById('mapGarageBtn').addEventListener('click',()=>showGarage('entry'));document.getElementById('garageBack').addEventListener('click',closeGarage);giftBtn.addEventListener('click',claimDailyGift);document.querySelectorAll('[data-gtab]').forEach(b=>b.addEventListener('click',()=>gxShowTab(b.dataset.gtab)));document.getElementById('mapBack').addEventListener('click',()=>{mapScreen.style.display='none';document.getElementById('startScreen').style.display='flex'});document.getElementById('startBtn').addEventListener('click',showMap);
 tapScreen.addEventListener('pointerdown',startIntro,{once:true});introLaunch.addEventListener('click',showMap);introSkip.addEventListener('click',skipIntro);settingsBtn.addEventListener('click',()=>{refreshSoundSettings();settingsModal.style.display='flex'});settingsClose.addEventListener('click',()=>settingsModal.style.display='none');multUnlockToggle.addEventListener('change',toggleMultUnlock);musicToggle.addEventListener('change',()=>{try{localStorage.setItem('numberRace_music',musicToggle.checked?'1':'0')}catch(e){}SFX.updateVolumes()});sfxToggle.addEventListener('change',()=>{try{localStorage.setItem('numberRace_sfx',sfxToggle.checked?'1':'0')}catch(e){}SFX.updateVolumes();soundBtn.textContent=sfxToggle.checked?'🔊':'🔇'});soundBtn.addEventListener('click',toggleSound);(function(){const c=document.getElementById('calmToggle');if(c){try{c.checked=localStorage.getItem('numberRace_calm')==='1'}catch(e){}c.addEventListener('change',()=>{try{localStorage.setItem('numberRace_calm',c.checked?'1':'0')}catch(e){}})}})();loadAllAssets();requestAnimationFrame(loop);
 </script>
 </body>
